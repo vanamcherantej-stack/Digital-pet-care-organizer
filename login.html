@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PetCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+<div class="login-card">
+    <h1>🐾 PetCare</h1>
+    <h2>Welcome Back!</h2>
+    <p>Login to manage your pet's care.</p>
+
+    <form id="loginForm">
+        <label>Your Name</label>
+        <input type="text" id="loginName" placeholder="Enter your name" required>
+
+        <label>Select Your Role</label>
+        <select id="loginRole" required>
+            <option value="">Choose your role</option>
+            <option value="User">Pet Owner / User</option>
+            <option value="Doctor">Veterinary Doctor</option>
+            <option value="Admin">Administrator</option>
+        </select>
+
+        <button type="submit" class="btn full-btn">Login</button>
+        <p id="loginMessage" class="message"></p>
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

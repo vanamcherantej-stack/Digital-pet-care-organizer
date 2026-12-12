@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PetCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<header class="dashboard-header">
+    <h2>🐾 PetCare</h2>
+    <div>
+        <span id="welcomeUser">Welcome!</span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h3>MAIN MENU</h3>
+        <button class="menu-btn active" onclick="showSection('overview', this)">🏠 Overview</button>
+        <button class="menu-btn" onclick="showSection('petSection', this)">🐶 Pet Registration</button>
+        <button class="menu-btn" onclick="showSection('appointmentSection', this)">🩺 Appointments</button>
+        <button class="menu-btn" onclick="showSection('vaccineSection', this)">💉 Vaccinations</button>
+        <button class="menu-btn" onclick="showSection('recordsSection', this)">📋 Saved Records</button>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="overview" class="content-section">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your Digital Pet Care Organizer.</p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>🐶</h3>
+                    <p>My Pets</p>
+                    <h2 id="petCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <h3>🩺</h3>
+                    <p>Appointments</p>
+                    <h2 id="appointmentCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <h3>💉</h3>
+                    <p>Vaccinations</p>
+                    <h2 id="vaccineCount">0</h2>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+                <h2>Take care of your furry friends! ❤️</h2>
+                <p>Use the menu to register pets, book appointments and save vaccination records.</p>
+            </div>
+        </section>
+
+        <section id="petSection" class="content-section hidden">
+            <h1>Pet Registration</h1>
+            <p>Add your pet details below.</p>
+
+            <form id="petForm" class="data-form">
+                <label>Pet Name</label>
+                <input id="petName" type="text" required placeholder="Enter pet name">
+
+                <label>Pet Type</label>
+                <select id="petType" required>
+                    <option value="">Select pet type</option>
+                    <option>Dog</option>
+                    <option>Cat</option>
+                    <option>Bird</option>
+                    <option>Rabbit</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Breed</label>
+                <input id="petBreed" type="text" placeholder="Enter breed">
+
+                <label>Age</label>
+                <input id="petAge" type="text" placeholder="Example: 2 years">
+
+                <button class="btn" type="submit">Register Pet</button>
+                <p id="petMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section id="appointmentSection" class="content-section hidden">
+            <h1>Doctor Appointments</h1>
+            <p>Book an appointment for your pet.</p>
+
+            <form id="appointmentForm" class="data-form">
+                <label>Pet Name</label>
+                <input id="appointmentPet" type="text" required placeholder="Enter pet name">
+
+                <label>Doctor Name</label>
+                <input id="doctorName" type="text" required placeholder="Enter doctor name">
+
+                <label>Appointment Date</label>
+                <input id="appointmentDate" type="date" required>
+
+                <label>Reason</label>
+                <textarea id="appointmentReason" placeholder="Describe the reason"></textarea>
+
+                <button class="btn" type="submit">Book Appointment</button>
+                <p id="appointmentMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section id="vaccineSection" class="content-section hidden">
+            <h1>Vaccination Records</h1>
+            <p>Save your pet's vaccination details.</p>
+
+            <form id="vaccineForm" class="data-form">
+                <label>Pet Name</label>
+                <input id="vaccinePet" type="text" required placeholder="Enter pet name">
+
+                <label>Vaccine Name</label>
+                <input id="vaccineName" type="text" required placeholder="Enter vaccine name">
+
+                <label>Vaccination Date</label>
+                <input id="vaccineDate" type="date">
+
+                <label>Next Vaccination Date</label>
+                <input id="nextVaccineDate" type="date">
+
+                <button class="btn" type="submit">Save Vaccination</button>
+                <p id="vaccineMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section id="recordsSection" class="content-section hidden">
+            <h1>Saved Records</h1>
+            <p>View your saved pet information and care records.</p>
+
+            <h2>🐶 Pets</h2>
+            <div id="petRecords" class="record-list"></div>
+
+            <h2>🩺 Appointments</h2>
+            <div id="appointmentRecords" class="record-list"></div>
+
+            <h2>💉 Vaccinations</h2>
+            <div id="vaccineRecords" class="record-list"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
